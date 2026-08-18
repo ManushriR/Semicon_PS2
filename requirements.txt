@@ -1,4 +1,55 @@
-numpy>=2.0
-opencv-python-headless>=4.8
-pandas>=2.0
-Pillow>=10.0
+# Complete pip freeze from the development environment, generated in a
+# clean virtualenv with only this project's dependencies installed:
+#   pip install numpy opencv-python-headless pandas Pillow scipy torch torchvision
+#
+# Core baseline (generate_dataset.py, inference.py, evaluate.py, visualize.py)
+# only needs numpy, opencv-python-headless, pandas, and Pillow. torch,
+# torchvision, and scipy are needed only for the experimental
+# candidate-reranking path (build_candidates.py, candidate_utils.py,
+# train.py, models.py, hybrid.py -- see README's "Experimental
+# candidate-reranking path" section). They're included below for full
+# reproducibility of everything in the repository, not just the reported
+# baseline.
+#
+# torch/torchvision pull in NVIDIA CUDA wheels by default on Linux even
+# for CPU-only use (that's PyTorch's current default packaging on PyPI);
+# they're listed here because that's what a plain `pip install -r
+# requirements.txt` on Linux actually resolves to. All code paths already
+# fall back to CPU automatically when no GPU is available.
+
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+cuda-bindings==13.3.1
+cuda-pathfinder==1.6.1
+cuda-toolkit==13.0.3.0
+filelock==3.32.3
+fsspec==2026.7.0
+mpmath==1.3.0
+networkx==3.6.1
+numpy==2.4.6
+nvidia-cublas==13.1.1.3
+nvidia-cuda-cupti==13.0.85
+nvidia-cuda-nvrtc==13.0.88
+nvidia-cuda-runtime==13.0.96
+nvidia-cudnn-cu13==9.20.0.48
+nvidia-cufft==12.0.0.61
+nvidia-cufile==1.15.1.6
+nvidia-curand==10.4.0.35
+nvidia-cusolver==12.0.4.66
+nvidia-cusparse==12.6.3.3
+nvidia-cusparselt-cu13==0.8.1
+nvidia-nccl-cu13==2.29.7
+nvidia-nvjitlink==13.3.33
+nvidia-nvshmem-cu13==3.4.5
+nvidia-nvtx==13.0.85
+opencv-python-headless==5.0.0.93
+pandas==3.0.5
+pillow==12.3.0
+python-dateutil==2.9.0.post0
+scipy==1.17.1
+six==1.17.0
+sympy==1.14.0
+torch==2.13.0
+torchvision==0.28.0
+triton==3.7.1
+typing_extensions==4.16.0

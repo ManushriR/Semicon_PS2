@@ -17,12 +17,15 @@ No external dataset is used. A synthetic DRAM-style wafer layout generator (`gen
 6. [Inference contract](#inference-contract)
 7. [Experimental candidate-reranking path](#experimental-candidate-reranking-path-not-part-of-reported-results)
 8. [Limitations & next steps](#limitations--next-steps)
+9. [Citations](#citations)
 
 ---
 
 ## How it works
 
 ### 1. Synthetic dataset generation (`generate_dataset.py`)
+
+> **Scope note:** `--architecture` accepts `DRAM` or `FinFET`, but only `DRAM` is implemented in this submission — passing `--architecture FinFET` raises `NotImplementedError`. FinFET support is a documented known limitation (see [Limitations & next steps](#limitations--next-steps)), not a silent gap.
 
 Each generated sample models one physical location on a DRAM-style wafer:
 
@@ -104,6 +107,8 @@ python visualize.py --sample 1
 | `visualize.py` | Renders a labeled reference/search contact sheet for one sample |
 | `main.py` | Convenience script chaining generation → (experimental training) → evaluation |
 | `build_candidates.py`, `candidate_utils.py`, `train.py`, `models.py`, `hybrid.py` | **Experimental** candidate-reranking neural net — see [below](#experimental-candidate-reranking-path-not-part-of-reported-results), not part of the reported results |
+| `REPORT.md` | Root-cause investigation, fixes, and validation methodology behind the results |
+| `CITATIONS.md` | References justifying the noise/optics model and algorithm choices |
 
 ---
 
@@ -158,6 +163,11 @@ It's kept in the repo as a documented starting point for a learned reranker, not
 
 ## Limitations & next steps
 
+- **FinFET architecture is not implemented.** `generate_dataset.py --architecture` accepts `DRAM` or `FinFET` for forward compatibility, but only `DRAM` actually generates data — `FinFET` raises `NotImplementedError`. This submission's dataset, matcher, and results are DRAM-only by design choice, not oversight; a FinFET-style generator (fin/gate structures instead of line/via arrays) would be a follow-up.
 - The classical matcher's fiducial detector (`detect_fiducial` in `inference.py`) is tuned to this generator's specific fiducial geometry (cross shape, size/thickness ranges, brightness threshold) — it would need retuning or a more general detector for other fiducial styles or real SEM imagery.
 - The experimental reranking path (above) needs real offset supervision before its sub-pixel refinement output can be trusted.
 - Runtime (~4 s/pair) comes from an unoptimized Python/OpenCV multi-scale × multi-rotation grid search; a coarse-to-fine search or GPU-accelerated correlation would materially speed this up if throughput becomes a requirement.
+
+## Citations
+
+See [`CITATIONS.md`](CITATIONS.md) for the references justifying the synthetic imaging model's noise/optics choices and the classical algorithm's core techniques.

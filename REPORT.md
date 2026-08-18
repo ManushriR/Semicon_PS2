@@ -125,6 +125,7 @@ Every fix in this project was validated empirically before being kept, not assum
 
 ## 6. Known limitations
 
+- **DRAM only — FinFET is out of scope.** `generate_dataset.py`'s `--architecture` flag accepts `DRAM` or `FinFET`, but only `DRAM` is implemented; `FinFET` raises `NotImplementedError`. This is a deliberate scope decision for this submission, not an oversight, and is called out in the CLI and in the README.
 - The fiducial detector (`detect_fiducial` in `inference.py`) is tuned to this generator's specific fiducial geometry and brightness threshold; a different fiducial style or real SEM imagery would need retuning or a more general detector.
 - An experimental candidate-reranking neural net (`build_candidates.py`, `train.py`, `models.py`, `hybrid.py`) is included in the repository as a documented starting point for a learned reranker, but is **not** wired into the reported results above, and its offset-refinement head is not currently supervised with real position labels. See the README's [Experimental candidate-reranking path](README.md#experimental-candidate-reranking-path-not-part-of-reported-results) section.
 - Runtime (~4 s/pair) reflects an unoptimized Python/OpenCV grid search over scale and rotation; a coarse-to-fine search strategy or GPU-accelerated correlation would reduce this if throughput becomes a hard requirement.
@@ -134,3 +135,9 @@ Every fix in this project was validated empirically before being kept, not assum
 ## 7. Conclusion
 
 The classical multi-scale, multi-rotation template-matching approach, combined with fiducial-aware disambiguation to resolve the periodic-array ambiguity intrinsic to DRAM-style layouts, localizes every tested sample to sub-pixel accuracy (100% within 10 px, mean error 0.19 px across 50 samples). The largest gains came not from a more sophisticated matching algorithm, but from correctly diagnosing that the original benchmark was measuring an unsolvable problem (ground truth indistinguishable from ~100 other equally valid answers) rather than a hard one — a distinction confirmed through direct, reproducible pixel-level experiments at each step rather than assumed.
+
+---
+
+## References
+
+See [`CITATIONS.md`](CITATIONS.md) for the full list of references justifying the synthetic imaging pipeline's noise/optics model (Poisson-Gaussian sensor noise, SEM edge-brightening physics, affine transform conventions, alignment fiducials in lithography) and the classical algorithm's core techniques (normalized cross-correlation matching, sub-pixel parabolic peak refinement, morphological connected-component detection).
